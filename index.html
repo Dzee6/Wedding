@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c4501f">
+<title>Lisa & Marco — Notre mariage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Rouge+Script&display=swap" rel="stylesheet">
+<style>
+:root{--terra:#c4501f;--terra-d:#8a2c10;--or:#b0661f;--creme:#fffaf2;--sable:#f9ecd9;--brun:#55301f;--cire:#8e2a14;
+--script:"Pinyon Script","Great Vibes",cursive;--titre:"Rouge Script","Pinyon Script",cursive;--serif:"Lora",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--serif);background:var(--sable);color:var(--brun);line-height:1.75;padding-bottom:env(safe-area-inset-bottom,0)}
+body.lock{overflow:hidden}
+section{position:relative;padding:84px 24px;text-align:center}
+.in{max-width:560px;margin:0 auto}
+h2{font-family:var(--titre);font-weight:400;font-size:2.7rem;line-height:1.2;color:var(--terra);margin-bottom:26px}
+h2::before,h2::after{content:"❧";font-family:var(--serif);font-size:1.3rem;color:var(--or);margin:0 12px;vertical-align:middle;display:inline-block}
+h2::after{transform:scaleX(-1)}
+p{max-width:44ch;margin:0 auto 14px}
+.ornement{font-size:1.6rem;color:var(--or);display:block}
+.creme{background:var(--creme)}
+.creme::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#a81d0c,#ff8c1f,#ffc15e,#ff8c1f,#a81d0c)}
+.creme::before{content:"";position:absolute;left:0;right:0;top:-1px;height:10px;background:radial-gradient(circle at 10px -1px,var(--sable) 9px,transparent 10px) 0 0/20px 10px repeat-x}
+:focus-visible{outline:2px solid var(--terra-d);outline-offset:3px}
+
+/* Enveloppe plein écran */
+#ouverture{position:fixed;inset:0;z-index:50;overflow:hidden;perspective:1400px;cursor:pointer;transition:visibility 0s linear 2.4s}
+#ouverture.ouvert{visibility:hidden;pointer-events:none}
+#ouverture svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pan{z-index:3}.flap{z-index:4;transform-origin:50% 0;transition:transform 1s ease,opacity .5s ease .6s}
+.pan g{transition:transform 1.4s cubic-bezier(.6,0,.3,1) .8s}
+.dest{position:absolute;left:0;right:0;bottom:11%;z-index:5;text-align:center;color:#f6d9b5;transition:transform 1.4s cubic-bezier(.6,0,.3,1) .8s}
+.dest b{display:block;font:400 3.2rem/1.1 var(--script)}.dest span{font-family:var(--titre);font-size:1.6rem}
+.cire{position:absolute;left:50%;top:52%;z-index:6;width:108px;height:108px;transform:translate(-50%,-50%);display:grid;place-items:center;border:0;
+border-radius:46% 54% 50% 50%/52% 46% 54% 48%;color:#f1c98a;font-family:var(--script);font-size:2.3rem;text-shadow:0 1px 0 #5e1209;
+background:radial-gradient(circle at 35% 30%,#d8503a,#8e1f10 60%,#5e1209);
+box-shadow:0 8px 18px rgba(0,0,0,.55),inset 0 -5px 9px rgba(0,0,0,.35),inset 0 3px 7px rgba(255,170,140,.35);transition:transform .5s,opacity .5s}
+.cire::before{content:"";position:absolute;inset:11px;border-radius:50%;border:1px solid rgba(241,201,138,.65)}
+#ouvrir{animation:pouls 2.4s ease-in-out infinite}@keyframes pouls{50%{scale:1.07}}
+#ouverture.ouvert .flap{transform:rotateX(-180deg);opacity:0}
+#ouverture.ouvert .pl{transform:translate(-110px,0)}#ouverture.ouvert .pr{transform:translate(110px,0)}#ouverture.ouvert .pb{transform:translate(0,110px)}
+#ouverture.ouvert .dest{transform:translateY(70vh)}
+#ouverture.ouvert .cire{opacity:0;transform:translate(-50%,-50%) scale(1.5)}
+
+/* Première page */
+.hero{min-height:100svh;overflow:hidden;color:var(--creme);padding:calc(52px + env(safe-area-inset-top,0)) 24px 0;
+background:linear-gradient(180deg,#6e1006 0%,#a92410 26%,#dd4d17 45%,#ff9230 56%,#ffc766 60%,#f0a77c 60.2%,#c4552f 80%,#7c2312 100%)}
+.hero.photo{background:linear-gradient(rgba(70,20,8,.4),transparent 42%),url(lac.jpg) center/cover no-repeat}
+.hero.photo .soleil{display:none}
+.soleil{position:absolute;left:50%;top:60%;width:180px;height:180px;transform:translate(-50%,-62%);border-radius:50%;
+background:radial-gradient(circle,#fff6dc 0 35%,rgba(255,226,150,.55) 60%,transparent 72%)}
+.noms{position:relative;z-index:2;text-shadow:0 2px 14px rgba(70,10,4,.6)}
+.noms>*{opacity:0;transform:translateY(16px);transition:opacity 1.3s ease,transform 1.3s ease}
+body.entre .noms>*{opacity:1;transform:none}
+body.entre .noms>:nth-child(1){transition-delay:1.5s}body.entre .noms>:nth-child(2){transition-delay:1.8s}body.entre .noms>:nth-child(3){transition-delay:2.1s}
+.date{font-family:var(--titre);font-size:1.7rem}
+.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(3.6rem,19vw,6.8rem);line-height:1.02;margin:4px 0}
+.hero h1 span{display:block;font-size:.4em;color:#ffd9a0}
+.lieu{font-size:1.1rem;letter-spacing:.08em}
+.lac{position:absolute;left:0;right:0;top:60%;bottom:0;z-index:1;pointer-events:none;
+background:radial-gradient(ellipse 30px 2px at 30px 4px,rgba(255,235,200,.5),transparent) 0 0/120px 16px,radial-gradient(ellipse 24px 2px at 90px 12px,rgba(255,235,200,.38),transparent) 0 0/120px 16px,linear-gradient(90deg,transparent 38%,rgba(255,200,120,.35) 50%,transparent 62%);animation:vagues 9s linear infinite}
+@keyframes vagues{to{background-position:120px 0,-120px 0,0 0}}
+.hero.photo .lac{display:none}
+.nage{position:relative;isolation:isolate}
+.nage::before{content:"";position:absolute;left:2%;right:2%;bottom:2%;height:14px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,240,215,.75),transparent 70%);z-index:-1}
+.nage::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:16px;border-radius:50%;border:1px solid rgba(255,240,215,.7);animation:onde 2.6s ease-out infinite}
+@keyframes onde{from{transform:scale(.7);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.eau{position:absolute;left:0;right:0;bottom:12%;display:flex;justify-content:center;z-index:2}
+.nage{width:min(44vw,200px);margin:0 -4px;opacity:0;-webkit-box-reflect:below -4px linear-gradient(transparent 55%,rgba(255,255,255,.3));
+transition:transform 5.5s cubic-bezier(.25,.5,.3,1) .6s,opacity .8s ease .6s}
+.nage.g{transform:translateX(-52vw)}.nage.d{transform:translateX(52vw)}
+body.entre .nage{opacity:1;transform:none}
+.sw{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 8px rgba(80,20,10,.35))}
+.nage.d .sw{transform:scaleX(-1)}
+body.entre .sw{animation:flotte 4s ease-in-out 6.4s infinite}
+@keyframes flotte{50%{translate:0 -4px}}
+.petales{position:absolute;inset:0;pointer-events:none;z-index:3}
+.petales i{position:absolute;top:-24px;width:11px;height:15px;border-radius:80% 0 80% 0;opacity:0}
+body.entre .petales i{animation:chute linear infinite}
+@keyframes chute{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.9}100%{opacity:.8;transform:translate(var(--dx),108svh) rotate(540deg)}}
+.defil{position:absolute;left:0;right:0;bottom:16px;z-index:4;font-family:var(--titre);font-size:1.4rem;margin:0 auto}
+.defil span{display:block;font-family:var(--serif);font-size:1.3rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(9px)}}
+
+.vers{font-family:var(--titre);font-size:1.9rem;line-height:1.5;color:var(--terra)}.ref{font-size:.95rem;letter-spacing:.1em;margin-top:6px}
+.devise{font-family:var(--titre);font-size:2.3rem;line-height:1.5;color:var(--terra)}
+.coin{position:absolute;width:96px;height:96px;object-fit:contain;pointer-events:none}.coin.a{top:0;left:0}.coin.b{bottom:0;right:0;transform:rotate(180deg)}
+.fleuri{overflow:hidden}
+
+.compte{display:flex;justify-content:center;align-items:flex-start;gap:8px;color:var(--or)}
+.compte b{display:block;font-weight:400;font-size:2.6rem;line-height:1.1}.compte small{font-size:.75rem}.compte i{font-style:normal;font-size:2.2rem}
+
+.frise{list-style:none;padding:0;position:relative;max-width:380px;margin:0 auto;text-align:left}
+.frise::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:1px;background:var(--brun);opacity:.6}
+.frise li{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;padding:30px 0;position:relative}
+.frise li::after{content:"◆";grid-column:2;grid-row:1;text-align:center;color:var(--brun);font-size:.7rem}
+.frise time{grid-column:1;grid-row:1;text-align:right;font-size:1.6rem;padding-right:8px}
+.frise span{grid-column:3;grid-row:1;padding-left:8px}
+.marq{position:absolute;left:50%;top:0;width:40px;height:40px;margin-left:-20px;z-index:2;transition:top .12s linear}
+
+.gros{font-size:1.5rem}
+.dessin,.plan{display:block;width:100%;max-width:440px;margin:18px auto}
+.plan{border:2px solid #d9a766;border-radius:14px}
+a.lien{display:inline-block;margin-top:10px;padding:13px 30px;border-radius:14px;border:1px solid var(--or);color:var(--terra-d);background:#fdf8ef;text-decoration:none;transition:background .25s,color .25s}
+a.lien:hover{background:var(--terra);color:var(--creme)}
+.limite{color:var(--terra-d)}
+.cire.btn{position:relative;left:auto;top:auto;transform:none;width:112px;height:112px;margin:26px auto 8px;font-size:2.2rem;cursor:pointer;transition:transform .3s}
+.cire.btn:hover{transform:scale(1.06)}.cire.btn:disabled{filter:grayscale(.6);cursor:default;transform:none}
+.cliquez{font-family:var(--titre);font-size:2.2rem;color:var(--terra)}
+.merci{font-family:var(--titre);font-size:2.6rem;line-height:1.35;color:var(--terra)}
+.couple{max-width:360px;margin:30px auto 0;padding:12px;background:var(--creme);border-radius:6px;box-shadow:0 10px 30px rgba(90,40,20,.25)}
+.couple img{display:block;width:100%;height:auto;border-radius:3px}
+footer{padding:44px 24px calc(44px + env(safe-area-inset-bottom,0));text-align:center;background:#3a1a10;color:var(--sable)}
+footer .nom{font-family:var(--script);font-size:2.2rem}
+footer button{background:none;border:0;color:#ffb347;font:inherit;text-decoration:underline;cursor:pointer;margin-top:10px}
+
+#son{position:fixed;right:16px;top:calc(14px + env(safe-area-inset-top,0));z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid var(--creme);
+background:rgba(60,20,10,.45);color:var(--creme);font-size:1.1rem;cursor:pointer;display:none}
+body.entre #son{display:block}
+
+#rsvp{position:fixed;inset:0;z-index:60;background:rgba(60,20,10,.6);display:none;align-items:flex-end;justify-content:center}
+#rsvp.on{display:flex}
+.fiche{background:var(--creme);width:100%;max-width:520px;max-height:92svh;overflow:auto;border-radius:20px 20px 0 0;padding:26px 24px calc(28px + env(safe-area-inset-bottom,0));animation:glisse .35s ease}
+@keyframes glisse{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.fiche h2{font-size:2.2rem;margin-bottom:10px}.fiche h2::before,.fiche h2::after{display:none}
+.note{text-align:center;font-size:.9rem;color:var(--terra-d)}
+label{display:block;margin:14px 0 4px;font-size:.95rem}
+input[type=text],input[type=number],textarea{width:100%;padding:11px 12px;border:1px solid #cfae9d;border-radius:8px;font:inherit;background:#fff;color:#4a2417}
+.choix{display:grid;gap:8px;margin-top:6px}
+.choix label{margin:0;display:flex;gap:10px;align-items:center;padding:11px 12px;border:1px solid #cfae9d;border-radius:8px;background:#fff;cursor:pointer}
+.choix input{accent-color:var(--terra)}
+.fermer{float:right;background:none;border:0;font-size:1.8rem;line-height:1;cursor:pointer;color:var(--terra-d)}
+.envoyer{width:100%;margin-top:20px;padding:13px;border:0;border-radius:999px;background:var(--terra);color:var(--creme);font:inherit;font-size:1rem;cursor:pointer}
+.envoyer:disabled{opacity:.55}
+#msg{margin-top:14px;text-align:center;min-height:1.4em;color:var(--terra-d)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.noms>*,.nage{opacity:1!important;transform:none!important}.petales{display:none}}
+</style>
+</head>
+<body class="lock">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="cygne" viewBox="0 0 120 100">
+ <path d="M4 60C12 92 78 96 98 76C80 78 64 70 54 62C36 54 14 54 4 60Z" fill="#fffaf0"/>
+ <path d="M26 66C40 56 62 62 76 75C54 78 36 77 26 66Z" fill="#f1e3d0"/>
+ <path d="M88 72C78 52 70 30 84 20C94 14 104 22 104 34" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round"/>
+ <path d="M104 31l11 4-11 5z" fill="#ff7a1a"/><circle cx="101" cy="29" r="1.6" fill="#3a120a"/>
+</symbol>
+<symbol id="fleur" viewBox="0 0 120 120">
+ <g fill="#7f9b55"><ellipse cx="22" cy="78" rx="9" ry="22" transform="rotate(-50 22 78)"/><ellipse cx="46" cy="104" rx="9" ry="20" transform="rotate(-10 46 104)"/><ellipse cx="98" cy="26" rx="8" ry="18" transform="rotate(60 98 26)"/></g>
+ <g fill="#f7bcc4" stroke="#d0667b" stroke-width="1"><ellipse cx="62" cy="34" rx="17" ry="22"/><ellipse cx="62" cy="34" rx="17" ry="22" transform="rotate(72 62 58)"/><ellipse cx="62" cy="34" rx="17" ry="22" transform="rotate(144 62 58)"/><ellipse cx="62" cy="34" rx="17" ry="22" transform="rotate(216 62 58)"/><ellipse cx="62" cy="34" rx="17" ry="22" transform="rotate(288 62 58)"/></g>
+ <g fill="#ef8fa2" stroke="#c4566b" stroke-width="1"><ellipse cx="62" cy="45" rx="12" ry="14" transform="rotate(36 62 58)"/><ellipse cx="62" cy="45" rx="12" ry="14" transform="rotate(108 62 58)"/><ellipse cx="62" cy="45" rx="12" ry="14" transform="rotate(180 62 58)"/><ellipse cx="62" cy="45" rx="12" ry="14" transform="rotate(252 62 58)"/><ellipse cx="62" cy="45" rx="12" ry="14" transform="rotate(324 62 58)"/></g>
+ <circle cx="62" cy="58" r="9" fill="#d9657d"/><path d="M57 58a5 5 0 1 1 5 5" fill="none" stroke="#a83d55" stroke-width="1.5"/>
+</symbol>
+</svg>
+
+<div id="ouverture">
+  <svg class="pan" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9461f"/><stop offset="1" stop-color="#7e1f0d"/></linearGradient>
+      <linearGradient id="gr" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b03f1b"/><stop offset="1" stop-color="#741a0a"/></linearGradient>
+      <linearGradient id="gb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8e2a12"/><stop offset="1" stop-color="#c0502a"/></linearGradient>
+      <linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9622b"/><stop offset="1" stop-color="#9a3015"/></linearGradient>
+      <pattern id="dm" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 3.5L3.5 0L7 3.5L3.5 7Z" fill="none" stroke="#f0c987" stroke-width=".18" opacity=".5"/><circle cx="3.5" cy="3.5" r=".35" fill="#f0c987" opacity=".5"/></pattern>
+    </defs>
+    <g class="pl"><polygon points="0,0 50,52 0,100" fill="url(#gl)"/><polygon points="0,0 50,52 0,100" fill="url(#dm)"/><polyline points="0,8 43,52 0,92" fill="none" stroke="#e7b765" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" opacity=".8"/><polygon points="0,0 50,52 0,100" fill="none" stroke="#e7b765" stroke-width="2" vector-effect="non-scaling-stroke"/></g>
+    <g class="pr"><polygon points="100,0 50,52 100,100" fill="url(#gr)"/><polygon points="100,0 50,52 100,100" fill="url(#dm)"/><polyline points="100,8 57,52 100,92" fill="none" stroke="#e7b765" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" opacity=".8"/><polygon points="100,0 50,52 100,100" fill="none" stroke="#e7b765" stroke-width="2" vector-effect="non-scaling-stroke"/></g>
+    <g class="pb"><polygon points="0,100 50,52 100,100" fill="url(#gb)"/><polygon points="0,100 50,52 100,100" fill="url(#dm)"/><polyline points="9,100 50,59 91,100" fill="none" stroke="#e7b765" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" opacity=".8"/><polygon points="0,100 50,52 100,100" fill="none" stroke="#e7b765" stroke-width="2" vector-effect="non-scaling-stroke"/></g>
+  </svg>
+  <svg class="flap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,0 100,0 50,52" fill="url(#gt)"/><polygon points="0,0 100,0 50,52" fill="url(#dm)"/>
+    <polygon points="6,0 94,0 50,45" fill="none" stroke="#e7b765" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" opacity=".85"/>
+    <polygon points="0,0 100,0 50,52" fill="none" stroke="#e7b765" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <button class="cire" id="ouvrir" aria-label="Ouvrir l’invitation">L&amp;M</button>
+</div>
+
+<button id="son" aria-label="Couper ou activer la musique">♪</button>
+<audio id="musique" src="musique.mp3" loop preload="auto"></audio>
+
+<section class="hero" id="hero">
+  <div class="soleil"></div>
+  <div class="noms">
+    <p class="date">30.12.2026</p>
+    <h1>Lisa<span>&amp;</span>Marco</h1>
+    <p class="lieu">Abidjan</p>
+  </div>
+  <div class="lac"></div>
+  <div class="eau"><div class="nage g"></div><div class="nage d"></div></div>
+  <div class="petales" id="petales" aria-hidden="true"></div>
+  <p class="defil">Faites défiler<span>⌄</span></p>
+</section>
+
+<section class="fleuri"><div class="in">
+  <p class="devise">Deux âmes<br>Une destinée<br>Toute une vie à écrire ensemble</p>
+  <p style="margin-top:26px">Chères familles, chers amis,</p>
+  <p>Aimer, c’est choisir l’autre, chaque jour. Nous avons choisi d’unir nos vies, et nous avons hâte de partager ce moment avec celles et ceux qui comptent pour nous.</p>
+</div></section>
+
+<section class="creme"><div class="in">
+  <span class="ornement">❦</span>
+  <p class="vers">« Mets-moi comme un sceau sur ton cœur, comme un sceau sur ton bras ; car l’amour est fort comme la mort. Les grandes eaux ne peuvent éteindre l’amour, et les fleuves ne le submergeraient pas. »</p>
+  <p class="ref">Cantique des Cantiques 8 : 6-7 · Louis Segond (1910)</p>
+</div></section>
+
+<section><div class="in">
+  <h2>La célébration commence dans</h2>
+  <div class="compte" aria-live="off">
+    <div><b id="j">0</b><small>jours</small></div><i>:</i>
+    <div><b id="h">0</b><small>heures</small></div><i>:</i>
+    <div><b id="m">0</b><small>minutes</small></div><i>:</i>
+    <div><b id="s">0</b><small>secondes</small></div>
+  </div>
+</div></section>
+
+<section class="creme"><div class="in">
+  <h2>Le programme</h2>
+  <p>Deux moments pour nous dire oui, puis pour célébrer ensemble.</p>
+  <ul class="frise">
+    <svg class="marq" aria-hidden="true"><use href="#fleur"/></svg>
+    <li><time>12 h 30</time><span>La cérémonie<br>Mairie de Cocody</span></li>
+    <li><time>19 h</time><span>Le dîner<br>Lieu communiqué bientôt</span></li>
+  </ul>
+</div></section>
+
+<section><div class="in">
+  <h2>Le lieu</h2>
+  <span class="ornement">❦</span>
+  <p class="gros">Mairie de Cocody</p>
+  <p>Abidjan, Côte d’Ivoire</p>
+  <p>C’est ici que nous nous dirons oui.</p>
+  <svg class="dessin" viewBox="0 0 500 220" fill="none" stroke="#b0661f" stroke-width="1.3" aria-hidden="true">
+    <path d="M190 72Q250 20 310 72M250 22V8"/><rect x="170" y="72" width="160" height="22"/><rect x="130" y="94" width="240" height="20"/><rect x="110" y="114" width="280" height="88"/>
+    <path d="M150 114V202M200 114V202M300 114V202M350 114V202M215 202V152Q250 122 285 152V202"/>
+    <rect x="122" y="134" width="22" height="44"/><rect x="356" y="134" width="22" height="44"/><path d="M85 202H415M95 202V172Q105 150 115 172V202M385 202V172Q395 150 405 172V202"/>
+  </svg>
+  <svg class="plan" viewBox="0 0 400 220" role="img" aria-label="Plan illustré vers la Mairie de Cocody">
+    <rect width="400" height="220" fill="#f1e2c8"/><path d="M0 150Q90 120 170 160T400 140V220H0Z" fill="#e6c79b"/>
+    <rect x="30" y="20" width="90" height="60" rx="8" fill="#d9d4a3"/><rect x="270" y="30" width="100" height="50" rx="8" fill="#d9d4a3"/>
+    <g stroke="#fdf6e8" stroke-width="9" stroke-linecap="round" fill="none"><path d="M-10 100H410M200-10V230M60 230L330-10M0 40L400 190"/></g>
+    <g transform="translate(200 98)"><path d="M0 0C-16-18-18-40 0-40S18-18 0 0Z" transform="translate(0 -4)" fill="#c4501f"/><circle cy="-26" r="6" fill="#faf0e1"/></g>
+    <text x="200" y="122" text-anchor="middle" font-family="Lora,serif" font-size="14" fill="#6a2c14">Mairie de Cocody</text>
+  </svg>
+  <a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mairie+de+Cocody+Abidjan" target="_blank" rel="noopener">Voir l’itinéraire ↗</a>
+</div></section>
+
+<section class="fleuri creme"><div class="in">
+  <h2>Une touche d’élégance</h2>
+  <p>Une tenue de fête, des couleurs chaudes et votre plus beau sourire.</p>
+  <h2 style="margin-top:56px">Le plus beau des cadeaux</h2>
+  <p>Votre présence à nos côtés est notre plus beau cadeau.</p>
+  <p>Si vous souhaitez malgré tout nous témoigner votre affection par un présent, il sera accueilli avec joie et gratitude.</p>
+</div></section>
+
+<section><div class="in">
+  <h2>Confirmez votre présence</h2>
+  <p>Pour préparer cette belle journée, faites-nous savoir si vous serez des nôtres.</p>
+  <p class="limite">À confirmer <b>au plus tard le 17 décembre 2026</b>.</p>
+  <button class="cire btn" id="btnRsvp" aria-label="Répondre à l’invitation">L&amp;M</button>
+  <p class="cliquez" id="cliquez">Cliquez pour ouvrir</p>
+  <p class="merci" style="margin-top:50px">Nous avons hâte de vous retrouver !</p>
+  <p class="gros">Lisa &amp; Marco</p>
+  <p>Que cette journée soit remplie de l’amour de ceux que nous aimons.</p>
+  <figure class="couple"><img src="couple.jpg" alt="Lisa et Marco" onerror="this.parentElement.remove()"></figure>
+</div></section>
+
+<footer>
+  <p class="nom">Lisa &amp; Marco</p>
+  <p>30 décembre 2026 · Abidjan</p>
+  <button id="revoir">Revoir l’ouverture de l’enveloppe</button>
+</footer>
+
+<div id="rsvp" role="dialog" aria-modal="true" aria-labelledby="titreRsvp">
+  <div class="fiche">
+    <button class="fermer" id="fermer" aria-label="Fermer">×</button>
+    <h2 id="titreRsvp">Votre réponse</h2>
+    <p class="note">Réponse attendue au plus tard le 17 décembre 2026.</p>
+    <form id="formulaire" novalidate>
+      <label for="nom">Votre nom et prénom</label>
+      <input type="text" id="nom" required autocomplete="name">
+      <label>Serez-vous présent(e) ?</label>
+      <div class="choix">
+        <label><input type="radio" name="presence" value="Avec grand plaisir" checked> Avec grand plaisir</label>
+        <label><input type="radio" name="presence" value="Malheureusement, je ne pourrai pas venir"> Malheureusement, je ne pourrai pas venir</label>
+      </div>
+      <div id="blocNb" hidden><label for="nb">Nombre de personnes, vous compris(e)</label>
+      <input type="number" id="nb" min="1" max="10" value="1"></div>
+      <label for="mot">Un petit mot pour les mariés (facultatif)</label>
+      <textarea id="mot" rows="3" maxlength="400"></textarea>
+      <button type="submit" class="envoyer" id="envoyer">Enregistrer ma réponse</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+const CONFIG = {
+  FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLScClQ1dJazwqK15t61yz5d7VgfIOE_X36D-_oNFpARRy1qzMg/formResponse",
+  ENTRY: { nom: "entry.587504138", presence: "entry.705170146", nombre: "", mot: "entry.1191126966" }, // nombre vide = champ masqué
+  DATE: Date.UTC(2026, 11, 30, 12, 30, 0),   // 30 décembre 2026, 12 h 30 (Abidjan = UTC+0)
+  LIMITE: Date.UTC(2026, 11, 17, 23, 59, 59) // réponses closes après le 17 décembre
+};
+const $ = id => document.getElementById(id), audio = $("musique"), son = $("son");
+
+// Image si le fichier existe, sinon dessin de secours
+function ou(cls, src, sym, vb){
+  const i = new Image(); i.className = cls; i.alt = ""; i.src = src;
+  i.onerror = () => { const s = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    s.setAttribute("class", cls); s.setAttribute("viewBox", vb); s.innerHTML = '<use href="#'+sym+'"/>'; i.replaceWith(s) };
+  return i;
+}
+document.querySelectorAll(".nage").forEach(n => n.append(ou("sw","cygne.png","cygne","0 0 120 100")));
+document.querySelectorAll(".fleuri").forEach(s => { s.append(ou("coin a","fleurs-coin.png","fleur","0 0 120 120")); s.append(ou("coin b","fleurs-coin.png","fleur","0 0 120 120")) });
+const t = new Image(); t.onload = () => $("hero").classList.add("photo"); t.src = "lac.jpg";
+
+// Ouverture
+$("ouverture").addEventListener("click", () => {
+  $("ouverture").classList.add("ouvert"); document.body.classList.add("entre"); document.body.classList.remove("lock");
+  window.scrollTo(0,0); audio.volume = .6;
+  audio.play().then(()=>son.textContent="♪").catch(()=>son.textContent="✕");
+});
+son.addEventListener("click", () => { if(audio.paused){audio.play().catch(()=>{});son.textContent="♪"}else{audio.pause();son.textContent="✕"} });
+$("revoir").addEventListener("click", () => { audio.pause(); audio.currentTime = 0;
+  document.body.classList.remove("entre"); document.body.classList.add("lock"); $("ouverture").classList.remove("ouvert"); window.scrollTo(0,0) });
+
+// Compte à rebours
+function tick(){ const d = Math.max(0, CONFIG.DATE - Date.now())/1000;
+  $("j").textContent = Math.floor(d/86400); $("h").textContent = Math.floor(d%86400/3600);
+  $("m").textContent = Math.floor(d%3600/60); $("s").textContent = Math.floor(d%60) }
+tick(); setInterval(tick, 1000);
+
+// Fleur qui descend le long du programme quand on fait défiler
+const fr = document.querySelector(".frise"), mq = fr.querySelector(".marq");
+function suis(){ const r = fr.getBoundingClientRect(), h = innerHeight;
+  const p = Math.min(1, Math.max(0, (h*.78 - r.top)/(r.height + h*.15))); mq.style.top = p*(r.height-40)+"px" }
+addEventListener("scroll", suis, {passive:true}); suis();
+
+// RSVP
+const modale = $("rsvp"), fermerR = () => modale.classList.remove("on");
+$("btnRsvp").addEventListener("click", () => { modale.classList.add("on"); $("nom").focus() });
+$("fermer").addEventListener("click", fermerR);
+modale.addEventListener("click", e => { if(e.target === modale) fermerR() });
+document.addEventListener("keydown", e => { if(e.key === "Escape") fermerR() });
+if(CONFIG.ENTRY.nombre) $("blocNb").hidden = false;
+if(Date.now() > CONFIG.LIMITE){ $("btnRsvp").disabled = true; $("cliquez").textContent = "Les réponses sont closes" }
+
+$("formulaire").addEventListener("submit", async e => {
+  e.preventDefault(); const msg = $("msg"), btn = $("envoyer"), nom = $("nom").value.trim();
+  if(!nom){ msg.textContent = "Indiquez votre nom et prénom."; $("nom").focus(); return }
+  const E = CONFIG.ENTRY, data = new URLSearchParams();
+  data.append(E.nom, nom); data.append(E.presence, document.querySelector("input[name=presence]:checked").value);
+  if(E.nombre) data.append(E.nombre, $("nb").value);
+  if(E.mot) data.append(E.mot, $("mot").value.trim());
+  btn.disabled = true; msg.textContent = "Envoi en cours…";
+  try{
+    await fetch(CONFIG.FORM_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:data});
+    msg.textContent = "Merci ! Votre réponse est bien enregistrée."; $("formulaire").reset();
+    setTimeout(() => { fermerR(); msg.textContent = ""; btn.disabled = false }, 2200);
+  }catch(err){ msg.textContent = "L’envoi a échoué. Vérifiez votre connexion et réessayez."; btn.disabled = false }
+});
+
+// Pétales : tombent quand les cygnes se rejoignent
+const cols = ["#f6b3bd","#ffcfa6","#fff0dc","#f08c9f"], P = $("petales");
+for(let i = 0; i < 36; i++){ const p = document.createElement("i");
+  p.style.cssText = `left:${(Math.random()*100).toFixed(1)}%;background:${cols[i%4]};--dx:${(Math.random()*120-60)|0}px;animation-duration:${(6+Math.random()*5).toFixed(1)}s;animation-delay:${(1+Math.random()*4).toFixed(1)}s`;
+  P.appendChild(p) }
+</script>
+</body>
+</html>
